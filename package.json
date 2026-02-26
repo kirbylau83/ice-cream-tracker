@@ -1,0 +1,13 @@
+{
+  "name": "ice-cream-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server/index.js",
+    "client": "npm run dev --prefix client"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
