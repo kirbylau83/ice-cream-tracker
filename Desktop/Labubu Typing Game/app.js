@@ -31,13 +31,14 @@ function renderProfileStrip() {
   const avatarChar = profile.selectedAvatarId
     ? getCharacter(profile.selectedAvatarId)
     : null;
-  const emoji = avatarChar ? avatarChar.emoji : "🎀";
-  const color = avatarChar ? avatarChar.color : "var(--accent-3)";
+  const avatarHtml = avatarChar
+    ? `<div class="avatar avatar--sprite" style="${spriteStyle(avatarChar)}"></div>`
+    : `<div class="avatar">🎀</div>`;
   const avgWpm = profile.totalWPM ? Math.round(profile.totalWPM) : 0;
   const avgAcc = profile.accuracy ? Math.round(profile.accuracy) : 0;
 
   strip.innerHTML = `
-    <div class="avatar" style="background:${color}">${emoji}</div>
+    ${avatarHtml}
     <div class="stat-group">
       <div class="stat">WPM <strong>${avgWpm}</strong></div>
       <div class="stat">Acc <strong>${avgAcc}%</strong></div>
@@ -89,7 +90,7 @@ function renderMap() {
     const stats = profile.lessonStats[lesson.id];
     const thumbHtml = completed && char
       ? `<div class="lesson-card__thumb">
-           <div class="mini-char" style="background:${char.color}">${char.emoji}</div>
+           <div class="mini-char" style="${spriteStyle(char)}"></div>
            <div class="lesson-card__stats">
              ${Math.round(stats?.wpm || 0)} wpm · ${Math.round(stats?.accuracy || 0)}%
            </div>
@@ -341,8 +342,7 @@ function showReveal(character) {
   const charEl = document.getElementById("unbox-char");
   charEl.innerHTML = "";
   if (character) {
-    charEl.style.background = character.color;
-    charEl.textContent = character.emoji;
+    charEl.setAttribute("style", spriteStyle(character));
   }
   document.querySelector(".unbox").classList.add("confetti");
 }

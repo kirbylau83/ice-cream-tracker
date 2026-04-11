@@ -1,6 +1,29 @@
 // 15 Labubu avatars, each tied 1:1 to a curriculum lesson.
-// The `image` field is null until the user drops real art into assets/.
-// Until then, `emoji` + `color` render the placeholder card.
+// Avatars render from a single 5x3 sprite sheet at assets/labubus.png,
+// indexed by id (id 1 = row 0 col 0, id 15 = row 2 col 4).
+// `emoji` is kept as a last-resort fallback only.
+
+const SPRITE_URL = "assets/labubus.png";
+const SPRITE_COLS = 5;
+const SPRITE_ROWS = 3;
+
+// Returns inline CSS that crops a single avatar out of the sprite sheet.
+// Safe to drop into a style attribute. Background color shows through
+// any tiny alignment gap around the circle.
+function spriteStyle(character) {
+  const idx = character.id - 1;
+  const col = idx % SPRITE_COLS;
+  const row = Math.floor(idx / SPRITE_COLS);
+  const x = col * (100 / (SPRITE_COLS - 1)); // 0, 25, 50, 75, 100
+  const y = row * (100 / (SPRITE_ROWS - 1)); // 0, 50, 100
+  return (
+    `background-image:url('${SPRITE_URL}');` +
+    `background-size:${SPRITE_COLS * 100}% ${SPRITE_ROWS * 100}%;` +
+    `background-position:${x}% ${y}%;` +
+    `background-repeat:no-repeat;` +
+    `background-color:${character.color};`
+  );
+}
 
 const CHARACTERS = [
   {
@@ -151,20 +174,7 @@ function getCharacterForLesson(lessonId) {
 function renderCharacterCard(character, { size = "md" } = {}) {
   const el = document.createElement("div");
   el.className = `char-card char-card--${size}`;
-  el.style.setProperty("--char-color", character.color);
-
-  if (character.image) {
-    const img = document.createElement("img");
-    img.src = character.image;
-    img.alt = character.name;
-    img.className = "char-card__img";
-    el.appendChild(img);
-  } else {
-    const emoji = document.createElement("div");
-    emoji.className = "char-card__emoji";
-    emoji.textContent = character.emoji;
-    el.appendChild(emoji);
-  }
-
+  el.setAttribute("style", spriteStyle(character));
+  el.setAttribute("aria-label", character.name);
   return el;
 }
