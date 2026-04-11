@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labubu Typing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sticky top profile strip, visible on every view -->
+  <header class="topbar">
+    <div class="topbar__logo">🎀 Labubu Typing</div>
+    <div class="topbar__profile" id="profile-strip">
+      <!-- filled by app.js -->
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======= LANDING ======= -->
+    <section class="view active" id="view-landing">
+      <div class="landing">
+        <h1 class="landing__title">Learn to type with Labubu!</h1>
+        <p class="landing__tagline">
+          Clear the curriculum, collect all 15 Labubu friends.
+        </p>
+        <div class="landing__choices">
+          <button class="big-btn big-btn--learn" id="btn-start-learning">
+            <div class="big-btn__emoji">📚</div>
+            <div class="big-btn__label">START LEARNING</div>
+            <div class="big-btn__sub">15 lessons · 15 Labubus to unlock</div>
+          </button>
+          <button class="big-btn big-btn--play" id="btn-play-game" disabled>
+            <div class="big-btn__emoji">🎮</div>
+            <div class="big-btn__label">PLAY GAME</div>
+            <div class="big-btn__sub" id="play-sub">Finish Lesson 1 to unlock</div>
+          </button>
+        </div>
+      </div>
+      <footer class="landing__footer">
+        <button class="link-btn" id="btn-reset">Reset progress</button>
+      </footer>
+    </section>
+
+    <!-- ======= CURRICULUM MAP ======= -->
+    <section class="view" id="view-map">
+      <div class="view__header">
+        <button class="back-btn" data-nav="view-landing">← Home</button>
+        <h2>Curriculum Map</h2>
+        <div class="progress-pill" id="map-progress">0 / 15</div>
+      </div>
+      <div class="lesson-grid" id="lesson-grid">
+        <!-- cards rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ======= LESSON HUB ======= -->
+    <section class="view" id="view-lesson">
+      <div class="view__header">
+        <button class="back-btn" data-nav="view-map">← Map</button>
+        <h2 id="lesson-title">Lesson</h2>
+        <div class="progress-pill" id="lesson-tab-indicator">Step 1 / 3</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab" data-tab="instruction">Instruction</button>
+        <button class="tab" data-tab="practice">Practice</button>
+        <button class="tab" data-tab="quiz">Quiz</button>
+      </div>
+
+      <!-- Tab A: Instruction -->
+      <div class="tab-panel" data-panel="instruction">
+        <p class="lesson-desc" id="lesson-desc"></p>
+        <div class="keyboard-diagram" id="keyboard-diagram"></div>
+        <div class="panel-actions">
+          <button class="primary-btn" id="btn-go-practice">I'm ready →</button>
+        </div>
+      </div>
+
+      <!-- Tab B: Practice -->
+      <div class="tab-panel hidden" data-panel="practice">
+        <div class="drill-meta" id="drill-meta">Drill 1 / 3</div>
+        <div class="type-area" id="practice-target"></div>
+        <div class="live-stats">
+          <span>WPM: <strong id="practice-wpm">0</strong></span>
+          <span>Accuracy: <strong id="practice-acc">100%</strong></span>
+        </div>
+        <div class="panel-actions">
+          <button class="secondary-btn" id="btn-practice-restart">Restart drill</button>
+          <button class="primary-btn" id="btn-practice-next">Next →</button>
+        </div>
+      </div>
+
+      <!-- Tab C: Quiz -->
+      <div class="tab-panel hidden" data-panel="quiz">
+        <div class="quiz-hud">
+          <div class="quiz-hud__item">Time: <strong id="quiz-time">60</strong>s</div>
+          <div class="quiz-hud__item">WPM: <strong id="quiz-wpm">0</strong></div>
+          <div class="quiz-hud__item">Acc: <strong id="quiz-acc">100%</strong></div>
+          <div class="quiz-hud__item">Goal: <strong id="quiz-goal"></strong></div>
+        </div>
+        <div class="type-area type-area--quiz" id="quiz-target"></div>
+        <div class="panel-actions">
+          <button class="secondary-btn" id="btn-quiz-restart">Restart quiz</button>
+        </div>
+        <div class="quiz-result hidden" id="quiz-result">
+          <div id="quiz-result-msg"></div>
+          <div class="panel-actions">
+            <button class="secondary-btn" id="btn-quiz-try-again">Try again</button>
+            <button class="secondary-btn" id="btn-quiz-back-practice">Back to practice</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= GAME MODE ======= -->
+    <section class="view" id="view-game">
+      <div class="view__header">
+        <button class="back-btn" data-nav="view-landing">← Home</button>
+        <h2>Falling Letters</h2>
+        <div class="progress-pill">High: <span id="game-high">0</span></div>
+      </div>
+      <div class="game-hud">
+        <span>Score: <strong id="game-score">0</strong></span>
+        <span>Lives: <strong id="game-lives">3</strong></span>
+        <span>WPM: <strong id="game-wpm">0</strong></span>
+      </div>
+      <div class="game-field" id="game-field">
+        <div class="game-start-msg" id="game-start-msg">
+          Type the falling letters before they hit the bottom.<br />
+          <button class="primary-btn" id="btn-game-start">Start</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= MYSTERY BOX OVERLAY ======= -->
+  <div class="overlay hidden" id="unbox-overlay">
+    <div class="unbox">
+      <div class="unbox__stage" id="unbox-stage">
+        <div class="unbox__crate" id="unbox-crate">📦</div>
+      </div>
+      <div class="unbox__reveal hidden" id="unbox-reveal">
+        <div class="unbox__label" id="unbox-label"></div>
+        <div class="unbox__char" id="unbox-char"></div>
+        <div class="unbox__name" id="unbox-name"></div>
+        <div class="unbox__desc" id="unbox-desc"></div>
+        <button class="primary-btn" id="btn-unbox-done">Add to collection</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="characters.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="state.js"></script>
+  <script src="typing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
